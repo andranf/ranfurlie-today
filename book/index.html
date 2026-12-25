@@ -204,7 +204,7 @@ function findForm(d,o){const s=B[d.k];sheet(s?s.n:"What was it?",(o.top||"")+'<d
   $("#sv").onclick=async()=>{if(!live)return;if(d.x==null){lm.scrollIntoView({block:"center"});return toast("Tap the map to show where.")}const w=o.who();if(!w)return;const b=$("#sv");b.disabled=true;if(await o.save(d,w)===false&&live)b.disabled=false}})}
 /* Members page. Members can look at the book and send finds in. Looking: it reads one file, which carries no names, notes, times or positions, and nothing about where hidden species are.
    Sending: finds go to an inbox address that takes finds and tells a phone what happened to its own, and nothing else. Nothing is in the book until it's approved. */
-const FEED="https://andranf.github.io/ranfurlie-greens/members/book.json",IN=window.FB_IN||"";
+const FEED="https://andranf.github.io/ranfurlie-greens/members/book.json",IN=window.FB_IN||"https://script.google.com/macros/s/AKfycbwMhycICxSF8tb6TSTflenOT9EsRO3XmmJzNZwjbeYMgX4iS9RWx_T75PD8zmecImfd/exec";
 let F={found:{},latest:[]},tab="book";
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 F=Object.assign(F,get("rbook",{}));
