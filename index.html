@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ranfurlie today</title>
-<meta name="description" content="Wind on every hole, rain, today’s comp and what’s on at Ranfurlie Golf Club.">
+<meta name="description" content="Rain on the course, wind on every hole, today’s comp and the latest wildlife at Ranfurlie Golf Club.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ranfurlie today">
-<meta property="og:description" content="Wind on every hole, rain, today’s comp and what’s on.">
+<meta property="og:description" content="Rain on the course, wind on every hole, today’s comp and the latest wildlife.">
 <meta property="og:image" content="https://andranf.github.io/ranfurlie-today/og.jpg">
 <meta name="theme-color" content="#3c4a35">
 <link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preload" as="image" href="course.webp">
 <style>
 /* House map look: the course from the air behind, one light sheet, white groups. Accent = the green in the club logo. */
-:root{color-scheme:light;--land:#3c4a35;--sheet:#f2f2f6;--group:#fff;--ink:#1d1d1f;--sec:#5b5b62;--sep:rgba(60,60,67,.16);--club:#056c5b;--clubtint:#e1efec;--into:#f08a00;--across:#8b8b93;--down:#0a84c6;--rain:#2f7fd6;--stop:#b3261e;--note:#fff1dd;--noteink:#7a4300;--ease:cubic-bezier(.32,.72,0,1)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sheet:#1c1c1e;--group:#2a2a2d;--ink:#f5f5f7;--sec:#b4b4bc;--sep:rgba(120,120,128,.36);--club:#4fc3ac;--clubtint:#1f3d38;--into:#ffa630;--across:#a5a5ad;--down:#4fb6ee;--rain:#6aaef2;--note:#3b2a14;--noteink:#ffcf94}}
+:root{color-scheme:light;--land:#3c4a35;--sheet:#f2f2f6;--group:#fff;--ink:#1d1d1f;--sec:#5b5b62;--sep:rgba(60,60,67,.16);--club:#056c5b;--clubtint:#e1efec;--into:#f08a00;--across:#8b8b93;--down:#0a84c6;--rain:#2f7fd6;--stop:#b3261e;--note:#fff1dd;--noteink:#7a4300;--mat:rgba(250,250,252,.8);--blur:saturate(180%) blur(28px);--ease:cubic-bezier(.32,.72,0,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sheet:#1c1c1e;--group:#2a2a2d;--ink:#f5f5f7;--sec:#b4b4bc;--sep:rgba(120,120,128,.36);--club:#4fc3ac;--clubtint:#1f3d38;--into:#ffa630;--across:#a5a5ad;--down:#4fb6ee;--rain:#6aaef2;--note:#3b2a14;--noteink:#ffcf94;--mat:rgba(28,28,30,.76)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--sheet)}
 body{margin:0;color:var(--ink);font:500 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
@@ -34,7 +34,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .into{--c:#ffa01e}.across{--c:#fff}.down{--c:#4cc0ff}
 .into text,.across text,.down text{fill:#14201a}
 #wind{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#card{position:absolute;z-index:3;left:12px;top:calc(12px + env(safe-area-inset-top));background:var(--group);border-radius:20px;padding:9px 18px 10px 12px;display:flex;gap:11px;align-items:center;box-shadow:0 8px 28px -10px rgba(0,0,0,.45)}
+#tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:rgba(7,14,40,.56)}#tint.dusk{background:linear-gradient(180deg,rgba(255,150,60,.34),rgba(60,30,80,.34))}
+#tip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 16px));background:var(--mat);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:14px;padding:7px 13px 8px;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px -8px rgba(0,0,0,.5);pointer-events:none}
+#wet{position:absolute;z-index:3;right:12px;top:calc(14px + env(safe-area-inset-top));background:var(--mat);color:var(--ink);border-radius:14px;padding:6px 12px;font-size:14.5px;font-weight:600}
+#card{position:absolute;z-index:3;left:12px;top:calc(12px + env(safe-area-inset-top));background:var(--mat);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:20px;padding:9px 18px 10px 12px;display:flex;gap:11px;align-items:center;box-shadow:0 8px 28px -10px rgba(0,0,0,.45)}
 #card img{height:46px;width:auto;display:block}
 @media(prefers-color-scheme:dark){#card img{filter:brightness(0) invert(1)}}
 h1{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
@@ -58,12 +61,30 @@ h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
 .hr[aria-pressed=true] i,.hr[aria-pressed=true] u{color:#fff}.hr[aria-pressed=true] svg{fill:#fff}
 @media(prefers-color-scheme:dark){.hr[aria-pressed=true],.hr[aria-pressed=true] i,.hr[aria-pressed=true] u{color:#0c1f1b}.hr[aria-pressed=true] svg{fill:#0c1f1b}}
 .nd{flex:0 0 auto;align-self:center;font-size:14px;font-weight:600;color:var(--sec);padding:0 8px;border-left:1px solid var(--sep)}
+/* rain */
+#rain{padding:18px 16px 16px;display:grid;gap:15px;overflow:hidden}
+.top2{display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:start}
+.top2 h2{margin-bottom:15px}
+.bigr{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums}.bigr b{font-size:78px;line-height:.86;font-weight:700;letter-spacing:-.045em}.bigr span{font-size:25px;font-weight:600;color:var(--sec)}
+.rl{font-size:16.5px;font-weight:600;margin-top:11px;line-height:1.3}.rl small{display:block;font-size:15px;font-weight:500;color:var(--sec)}
+#avg{margin-top:13px;font-size:16px;line-height:1.36;text-wrap:pretty}#avg b{font-weight:700}
+#jar{display:block;width:104px;height:236px;overflow:visible}#jar text{font-size:12.5px;font-weight:600;fill:var(--sec);font-variant-numeric:tabular-nums}
+#jar .gl{fill:color-mix(in srgb,var(--rain) 8%,var(--group))}#jar .rim{fill:none;stroke:color-mix(in srgb,var(--ink) 34%,var(--group));stroke-width:2}#jar .tk{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1.5}
+#jar .av{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}#jar text.at{fill:var(--ink);font-weight:700}
+#lev{transition:transform 1.5s var(--ease)}.wv{animation:wv 5.5s linear infinite}.wv.b{animation-duration:8s;animation-direction:reverse}@keyframes wv{to{transform:translateX(-64px)}}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tl>div{background:var(--sheet);border-radius:14px;padding:10px 8px 11px 10px;letter-spacing:-.02em;font-size:clamp(12.8px,3.6vw,14px);line-height:1.25;color:var(--sec)}.tl b{display:block;font-size:23px;line-height:1.15;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:1px 0}.tl b i{font-style:normal;font-size:15px;font-weight:600;letter-spacing:-.01em;margin-left:2px}
+#days h3{margin:0;font-size:16px;font-weight:700;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}#days h3 span{font-size:15px;font-weight:600;color:var(--sec);font-variant-numeric:tabular-nums}
+#bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin-top:9px}
+#bars button{display:grid;grid-template-rows:88px auto;gap:5px;justify-items:center;border-radius:9px;padding:0 0 4px;font-size:13px;font-weight:600;color:var(--sec);min-width:0}
+#bars .c{width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--sep)}#bars i{display:block;width:min(20px,74%);background:var(--rain);border-radius:4px 4px 0 0;transform-origin:bottom;transition:transform .7s var(--ease);transition-delay:calc(var(--i)*40ms)}#bars.pre i{transform:scaleY(0)}
+#bars .no i{height:100%;background:repeating-linear-gradient(135deg,var(--sep) 0 2px,transparent 2px 6px);border-radius:4px}#bars [aria-pressed=true]{background:var(--sheet);color:var(--ink)}
+#lit{font-size:16px;line-height:1.36}.src{font-size:13.5px;line-height:1.4;color:var(--sec)}
 /* how the holes play */
-#play{display:grid;gap:9px;margin-top:11px}
-#play li{display:grid;grid-template-columns:14px 112px 1fr;gap:9px;align-items:baseline}
-#play li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);align-self:start;margin-top:6px}
-#play .into{--c:var(--into)}#play .across{--c:var(--across)}#play .down{--c:var(--down)}
-#play b{font-weight:600}#play span{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;word-spacing:.16em}
+#play{display:grid;gap:12px;margin-top:12px}
+#play li{display:grid;gap:7px}#play .into{--c:#ffa01e;--t:#14201a}#play .across{--c:var(--sheet);--t:var(--ink)}#play .down{--c:var(--down);--t:#fff}
+@media(prefers-color-scheme:dark){#play .down{--t:#0b1a24}}
+#play b{font-weight:600;font-size:16px}#play span{display:flex;flex-wrap:wrap;gap:6px}#play i{font-style:normal;width:33px;height:33px;border-radius:50%;background:var(--c);color:var(--t);display:grid;place-items:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--sep)}
+#wx{display:grid;grid-template-columns:1fr 1fr;gap:10px}#wx div{background:var(--group);border-radius:18px;box-shadow:inset 0 0 0 1px var(--sep);padding:11px 15px 12px;font-size:15px;line-height:1.3;color:var(--sec)}#wx b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 /* rows */
 .rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--sep)}
 .rows>div:first-child{border-top:0;padding-top:0}.rows>div:last-child{padding-bottom:0}
@@ -77,48 +98,89 @@ h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
 #ask{background:var(--club);color:#fff;box-shadow:none;display:grid;gap:12px;font-size:17.5px;line-height:1.4}
 @media(prefers-color-scheme:dark){#ask{background:#0b5a4c}}
 #fact p{font-size:20px;line-height:1.32;font-weight:600;letter-spacing:-.015em;margin-top:7px;text-wrap:pretty}
-#pins ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
-#pins li{background:var(--sheet);border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.3;font-variant-numeric:tabular-nums}#pins li b{display:block;font-size:17px}
-footer{color:var(--sec);font-size:14px;line-height:1.45;padding:4px 4px 0;display:grid;gap:7px}
+/* pins */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border-radius:13px;padding:3px;margin-top:13px}.seg button{min-height:42px;border-radius:10px;font-weight:600;font-size:16px;color:var(--sec)}.seg [aria-pressed=true]{background:var(--group);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.16)}
+#pins ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}#pins li{position:relative;background:var(--sheet);border-radius:16px;padding:9px 5px 11px;font-size:clamp(12.6px,3.5vw,14px);line-height:1.32;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+#pins li>b{position:absolute;left:11px;top:7px;font-size:19px}#pins svg{display:block;width:100%;height:112px;margin:12px 0 6px}#pins .gr{fill:#9fce94;stroke:#5f9a58;stroke-width:.35}@media(prefers-color-scheme:dark){#pins .gr{fill:#3f7046;stroke:#6fa873}}#pins .fl{fill:#d7261e}#pins .po{stroke:var(--ink);stroke-width:.5;stroke-linecap:round}#pins .cu{fill:var(--ink)}
+#pins em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;background:var(--group);border-radius:8px;padding:2px 8px;margin-bottom:4px;box-shadow:inset 0 0 0 1px var(--sep)}
+/* field book strip */
+#fb{display:grid;gap:12px;margin:8px 0 6px}#fb h2{font-size:24px;padding:0 2px}#fb .sub{padding:0 2px;margin-top:2px}
+#fbr{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 16px}#fbr::-webkit-scrollbar{display:none}
+#fbr a{scroll-snap-align:start;color:#fff;text-decoration:none;border-radius:20px;padding:9px 11px 12px;font-size:15.5px;line-height:1.2;font-weight:700;display:grid;align-content:start;gap:3px}#fbr img{width:100%;height:104px;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.36));margin-bottom:4px;transition:transform .3s var(--ease)}#fbr a:hover img{transform:scale(1.06) rotate(-2deg)}#fbr small{font-size:13.5px;font-weight:500;opacity:.96}
+#fbf{font-size:17px;line-height:1.36;font-weight:500;padding:0 2px;text-wrap:pretty}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.bt{display:grid;place-items:center;min-height:50px;border-radius:16px;font-weight:700;text-decoration:none;text-align:center;color:var(--club);background:var(--clubtint)}.bt.go{background:var(--club);color:#fff}@media(prefers-color-scheme:dark){.bt.go{color:#0c1f1b}}
+footer{color:var(--sec);font-size:14px;line-height:1.45;padding:4px 4px 0;display:grid;gap:9px}footer b{color:var(--ink)}.lk{color:var(--club);font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#book .lk{font-size:15.5px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:88dvh;border-radius:26px 26px 0 0;background:var(--sheet);color:var(--ink);box-shadow:0 -10px 40px -14px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(0,0,0,.45)}dialog>div{padding:18px 18px calc(24px + env(safe-area-inset-bottom));font-size:16.5px}dialog h2{font-size:24px;padding-right:52px}dialog h3{font-size:18px;margin:18px 0 6px}dialog li{list-style:disc;margin:5px 0 5px 20px}dialog p{margin-top:12px}.x{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--group);font-size:22px;line-height:1}
+@media(min-width:700px){dialog{margin:auto;width:540px;border-radius:26px}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(min-width:900px){
  html{background:var(--land)}#map{position:fixed;inset:0;height:auto}
- main{width:460px;margin:0 0 0 auto;border-radius:26px 0 0 26px;min-height:100vh;align-content:start;padding:22px 20px 28px}
- #card{position:fixed;left:20px;top:20px}#rail{margin:0 -4px;padding:2px 0 8px;scrollbar-width:thin}#rail::-webkit-scrollbar{display:block;height:6px}#rail::-webkit-scrollbar-thumb{background:var(--sep);border-radius:3px}
+ main{width:500px;margin:0 0 0 auto;border-radius:26px 0 0 26px;min-height:100vh;align-content:start;padding:22px 20px 28px}
+ #card{position:fixed;left:20px;top:20px}#rail{margin:0 -4px;padding:2px 0 8px;scrollbar-width:thin}#fbr{margin:0 -20px;padding:2px 20px 8px;scroll-padding:0 20px;scrollbar-width:thin}#rail::-webkit-scrollbar{display:block;height:6px}#rail::-webkit-scrollbar-thumb{background:var(--sep);border-radius:3px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="map" aria-hidden="true"><div id="air"><img src="course.webp" alt=""><svg viewBox="0 0 1900 1370" id="holes"></svg></div><canvas id="wind"></canvas></div>
+<div id="map" aria-hidden="true"><div id="air"><img src="course.webp" alt=""><div id="tint"></div><svg viewBox="0 0 1900 1370" id="holes"></svg></div><canvas id="wind"></canvas><div id="tip" hidden></div><div id="wet" hidden></div></div>
 <header id="card"><img src="icon.png" alt=""><div><h1>Ranfurlie today</h1><div id="stat">Loading the weather</div></div></header>
 
 <main>
  <div id="alerts" role="status"></div>
+ <section class="grp" id="rain" hidden>
+  <div class="top2"><div><h2>How much rain have we had?</h2>
+   <p class="bigr"><b id="rbig">0</b><span>mm</span></p><p class="rl" id="rlab"></p><p id="avg"></p></div>
+   <svg id="jar" viewBox="0 0 104 236" role="img" aria-labelledby="jart"><title id="jart"></title><g id="jarin"></g></svg></div>
+  <div class="tl" id="tiles"></div>
+  <div id="days" hidden><h3>Last 14 days<span id="dayr" aria-live="polite"></span></h3><div id="bars" class="pre"></div></div>
+  <p id="lit" hidden></p>
+  <p class="src" id="rsrc"></p>
+ </section>
+
  <p class="say" id="say" aria-live="polite"></p>
  <div id="rail" role="group" aria-label="Pick an hour"></div>
+ <div id="wx"></div>
 
  <section class="grp" id="comp" hidden><h2 id="compn"></h2><p class="sub" id="comps"></p></section>
 
+ <section class="grp" id="pins" hidden><h2>Today’s pins</h2><p class="sub">Metres on from the front, and in from the nearest side. The front of the green is at the bottom.</p>
+  <div class="seg" role="group" aria-label="Which nine"><button data-n="0" aria-pressed="true">Front 9</button><button data-n="9" aria-pressed="false">Back 9</button></div><ol id="pinlist"></ol></section>
+
  <section class="grp" id="playing"><h2 id="ph">How the holes play</h2><ul id="play"></ul></section>
 
- <section class="grp"><h2 hidden>Weather</h2><dl class="rows" id="wx"></dl></section>
+ <section id="fb" hidden><div><h2>From the field book</h2><p class="sub" id="fbl"></p></div>
+  <div id="fbr"></div><p id="fbf"></p>
+  <div class="two"><a class="bt go" href="book/">Open the field book</a><a class="bt" href="book/#log">Log a find</a></div></section>
 
  <section class="grp" id="jobs" hidden><h2>On the crew’s list today</h2><dl class="rows" id="joblist" style="margin-top:12px"></dl></section>
-
- <section class="grp" id="pins" hidden><h2>Today’s pins</h2><p class="sub">Metres on from the front, and in from the nearest side.</p><ol id="pinlist"></ol></section>
 
  <section class="grp" id="ask">
   <p><b>Staff have right of way.</b> They might be on a loud machine and not see you straight away. Please don’t hit until they have.</p>
   <p><b>Repair pitch marks, fill divots and rake bunkers</b> as you play. Everyone’s required to.</p></section>
 
- <section class="grp" id="fact"><h2>Today’s bit of trivia</h2><p id="facttext"></p></section>
+ <section class="grp" id="fact"><h2>Did you know?</h2><p id="facttext"></p></section>
 
- <footer><p>This page runs off the superintendent’s computer, so the odd update might not come through. Sorry when that happens.</p>
- <p>Weather: Open-Meteo. Photo: MetroMap.</p></footer>
+ <footer>
+  <!-- DRAFT, off by default. Andrew to decide: see TEE in the script. To pull it for good, delete this line and the TEE line. -->
+  <p id="book" hidden><a class="lk" rel="noopener">Book a tee time on the club website</a></p>
+  <p><b>Your privacy.</b> No login, and we don’t track you. Your field notebook and streaks stay on your phone. Finds you send in are checked by the course team and added to the book without your name.<br><button class="lk" id="store">What we store</button></p>
+  <p>This page runs off the superintendent’s computer, so the odd update might not come through. Sorry when that happens.</p>
+  <p>Weather: Open-Meteo. Photo: MetroMap.</p></footer>
 </main>
 
+<dialog id="keep" aria-labelledby="keeph"><div><button class="x" aria-label="Close">×</button><h2 id="keeph">What we store</h2>
+ <h3>Only on your phone</h3><ul><li>Your notebook and the weeks you’ve logged in</li><li>The finds you’ve sent, and whether they were added</li><li>Your name, if you typed it in</li><li>The last forecast and course update we loaded</li></ul>
+ <h3>If you send in a find</h3><ul><li>What you saw, how many, the spot, the time, and any note or photo</li><li>Your name, only if you gave it</li><li>A random code made on your phone, which only stops the inbox being flooded</li></ul><p>These go to the course team’s sighting record.</p>
+ <h3>In the public book</h3><ul><li>The species, how many, the nearest hole and the date, and sometimes the photo</li><li>Never your name. For species that need protecting, not the hole either</li></ul>
+ <p>There are no logins, ads or analytics. The forecast comes from Open-Meteo, and the site is hosted on GitHub.</p></div></dialog>
+
 <script>
-const HOLES=[[[1412.0,972.7],[1276.5,1032.6],[1151.1,1064.5]],[[1136.1,1017.2],[897.6,978.0],[678.4,956.8]],[[649.9,978.8],null,[507.9,924.0]],[[483.6,882.8],[548.6,708.0],[577.2,569.6]],[[622.0,575.5],[618.0,762.6],[616.3,918.2]],[[663.2,893.0],[707.1,683.0],[755.1,519.2]],[[743.8,428.3],null,[844.2,469.5]],[[861.3,441.1],[1055.2,510.1],[1275.4,530.1]],[[1278.4,649.6],null,[1316.1,792.1]],[[1338.8,943.0],[1071.7,934.3],[847.9,899.7]],[[839.2,866.1],null,[705.2,905.5]],[[752.8,823.5],[789.7,656.1],[811.0,514.7]],[[877.7,509.0],[1060.4,572.6],[1219.1,630.5]],[[1172.8,692.1],[1009.4,626.8],[859.8,551.1]],[[853.2,618.3],null,[951.8,702.1]],[[1039.1,694.9],[1140.3,732.7],[1256.6,783.2]],[[1215.3,820.5],[1013.1,767.6],[850.1,738.8]],[[857.4,802.6],[1070.5,856.7],[1290.5,894.2]]],DAY='https://andranf.github.io/ranfurlie-greens/members/day.json';
+const HOLES=[[[1412.0,972.7],[1276.5,1032.6],[1151.1,1064.5]],[[1136.1,1017.2],[897.6,978.0],[678.4,956.8]],[[649.9,978.8],null,[507.9,924.0]],[[483.6,882.8],[548.6,708.0],[577.2,569.6]],[[622.0,575.5],[618.0,762.6],[616.3,918.2]],[[663.2,893.0],[707.1,683.0],[755.1,519.2]],[[743.8,428.3],null,[844.2,469.5]],[[861.3,441.1],[1055.2,510.1],[1275.4,530.1]],[[1278.4,649.6],null,[1316.1,792.1]],[[1338.8,943.0],[1071.7,934.3],[847.9,899.7]],[[839.2,866.1],null,[705.2,905.5]],[[752.8,823.5],[789.7,656.1],[811.0,514.7]],[[877.7,509.0],[1060.4,572.6],[1219.1,630.5]],[[1172.8,692.1],[1009.4,626.8],[859.8,551.1]],[[853.2,618.3],null,[951.8,702.1]],[[1039.1,694.9],[1140.3,732.7],[1256.6,783.2]],[[1215.3,820.5],[1013.1,767.6],[850.1,738.8]],[[857.4,802.6],[1070.5,856.7],[1290.5,894.2]]],DAY='https://andranf.github.io/ranfurlie-greens/members/day.json',BOOKF='https://andranf.github.io/ranfurlie-greens/members/book.json',PINF='https://andranf.github.io/ranfurlie-greens/pins/';
+/* DRAFT, Andrew to decide. on:true shows a quiet "Book a tee time" link in the footer; until then only ?book shows it, for a look.
+   The address is the club's home page. Swap in the booking page once the club site is back up and it can be checked. */
+const TEE={on:false,url:'https://www.ranfurlie.com.au/'};
+/* Long-term monthly rain, mm, January to December: Bureau of Meteorology, Cranbourne Botanic Gardens, station 086375, mean rainfall 1990 to 2020. Same station as Greens Live. */
+const BOM=[52.5,49.8,44.2,68,67.2,78.3,71.3,81.7,83.2,73.4,73.8,67.3],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),TZ='Australia/Melbourne';
 const WXU='https://api.open-meteo.com/v1/forecast?latitude=-38.13&longitude=145.28&current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code&daily=sunrise,sunset,uv_index_max,temperature_2m_max&forecast_days=3&timezone=Australia%2FMelbourne';
 /* ---- time, always the course's own clock ---- */
@@ -133,27 +195,39 @@ const dirn=d=>DIR[Math.round(d/45)%8],force=k=>k<20?'light':k<30?'moderate':k<40
 const CALM=7;
 const plays=(i,dir)=>{const[t,,g]=HOLES[i],b=Math.atan2(g[0]-t[0],t[1]-g[1])*180/Math.PI,r=Math.abs(((b-(dir+180))%360+540)%360-180);return r<=45?'down':r>=135?'into':'across'};
 /* ---- map ---- */
-const svg=$('holes');let K=1;
+const svg=$('holes');let K=1,TX=0,TY=0;
 svg.innerHTML=HOLES.map(([t,f,g],i)=>{const c=f?[2*f[0]-(t[0]+g[0])/2,2*f[1]-(t[1]+g[1])/2]:null,d=`M${t}`+(c?`Q${c.map(v=>v.toFixed(1))} ${g}`:`L${g}`);return`<path class="lnb" d="${d}"/>`}).join('')
  +HOLES.map(([t,f,g],i)=>{const c=f?[2*f[0]-(t[0]+g[0])/2,2*f[1]-(t[1]+g[1])/2]:null,d=`M${t}`+(c?`Q${c.map(v=>v.toFixed(1))} ${g}`:`L${g}`);return`<path class="ln across" id="l${i}" d="${d}"/>`}).join('')
  +HOLES.map(([,,g],i)=>`<g class="g across" id="g${i}"><circle cx="${g[0]}" cy="${g[1]}"/><text x="${g[0]}" y="${g[1]}">${i+1}</text></g>`).join('');
 function fit(){const W=innerWidth,H=innerHeight,desk=W>=900,cardB=$('card').offsetTop+$('card').offsetHeight;
- const vw=desk?W-440:W,top=desk?0:cardB+4,bot=desk?H:Math.max(cardB+250,Math.min(H*.52,cardB+vw*.80));
+ const vw=desk?W-480:W,top=desk?0:cardB+4,bot=desk?H:Math.max(cardB+250,Math.min(H*.52,cardB+vw*.80));
  if(!desk)document.documentElement.style.setProperty('--drop',bot+'px');else document.documentElement.style.removeProperty('--drop');
  K=Math.min(vw/1030,(bot-top)/(desk?800:735));const cx=vw/2,cy=(top+bot)/2-(desk?0:4);
- $('air').style.transform=`translate(${cx-950*K}px,${cy-748*K}px) scale(${K})`;
+ TX=cx-950*K;TY=cy-748*K;$('tip').hidden=true;$('air').style.transform=`translate(${TX}px,${TY}px) scale(${K})`;
  const r=Math.max(9.5,Math.min(15,13*K*1.6))/K;svg.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',r);c.style.strokeWidth=1/K});svg.querySelectorAll('text').forEach(t=>t.style.fontSize=r*1.2+'px');
  svg.querySelectorAll('.lnb').forEach(p=>p.style.strokeWidth=4.6/K);svg.querySelectorAll('.ln').forEach(p=>p.style.strokeWidth=2.6/K);
  cv.width=vw*DPR;cv.height=(desk?H:bot+30)*DPR;cv.style.width=vw+'px';cv.style.height=(desk?H:bot+30)+'px'}
 /* ---- wind drawn on the course ---- */
 const cv=$('wind'),cx=cv.getContext('2d'),DPR=Math.min(2,devicePixelRatio||1),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W0={k:0,d:0},P=[];
+let W0={k:0,d:0,r:0},P=[],R=[];
 function streaks(dt){const w=cv.width,h=cv.height,a=(W0.d+180)*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),v=(18+W0.k*4.2)*DPR,L=(10+W0.k*1.5)*DPR;
  cx.clearRect(0,0,w,h);if(W0.k<1)return;const n=Math.round(Math.min(90,w*h/DPR/DPR/4600));while(P.length<n)P.push({x:Math.random()*w,y:Math.random()*h,a:Math.random()*2.4,s:.7+Math.random()*.6});P.length=n;
  cx.lineCap='round';cx.lineWidth=1.5*DPR;
  for(const p of P){p.x+=ux*v*p.s*dt;p.y+=uy*v*p.s*dt;p.a+=dt;if(p.a>2.4||p.x<-L||p.y<-L||p.x>w+L||p.y>h+L){p.x=Math.random()*w;p.y=Math.random()*h;p.a=0}
   const o=Math.sin(Math.PI*Math.min(1,p.a/2.4))*.85,g=cx.createLinearGradient(p.x-ux*L*p.s,p.y-uy*L*p.s,p.x,p.y);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,`rgba(255,255,255,${o})`);cx.strokeStyle=g;cx.beginPath();cx.moveTo(p.x-ux*L*p.s,p.y-uy*L*p.s);cx.lineTo(p.x,p.y);cx.stroke()}}
-let last=0;function loop(t){if(!document.hidden&&scrollY<innerHeight*.6||innerWidth>=900)streaks(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(loop)}
+/* rain seen from above: small rings where it lands, more of them the heavier the hour */
+function splash(dt){const w=cv.width,h=cv.height,n=W0.r>=.2?Math.round(Math.min(240,(16+W0.r*24)*Math.min(2.4,w*h/DPR/DPR/15e4))):0;
+ while(R.length<n)R.push({x:Math.random()*w,y:Math.random()*h,a:-Math.random(),v:1+Math.random()*.6});R.length=n;
+ for(const p of R){p.a+=dt*p.v;if(p.a>1){p.x=Math.random()*w;p.y=Math.random()*h;p.a=-Math.random()*.4}if(p.a<0)continue;const o=1-p.a;
+  cx.lineWidth=1.5*DPR;cx.strokeStyle=`rgba(140,196,255,${o*.95})`;cx.beginPath();cx.arc(p.x,p.y,(1.2+p.a*8)*DPR,0,7);cx.stroke();if(p.a<.25){cx.fillStyle=`rgba(190,222,255,${1-p.a*4})`;cx.beginPath();cx.arc(p.x,p.y,1.7*DPR,0,7);cx.fill()}}}
+let last=0;function loop(t){if(!document.hidden&&(scrollY<innerHeight*.6||innerWidth>=900)){const dt=Math.min(.05,(t-last)/1000);streaks(dt);splash(dt)}last=t;requestAnimationFrame(loop)}
+/* the light on the course at the hour picked */
+function light(x,i){const D=wx?.daily,q=D?D.time.indexOf(x.t.slice(0,10)):-1,H=s=>+s.slice(11,13)+s.slice(14,16)/60,n=now(),t=i?H(x.t):n.h+n.m/60,T=$('tint');if(q<0||!D.sunrise){T.style.opacity=0;return}
+ const a=H(D.sunrise[q]),b=H(D.sunset[q]),dusk=Math.abs(t-a)<.6||Math.abs(t-b)<.6,night=t<a||t>b;T.className=dusk?'dusk':'';T.style.opacity=dusk||night?1:0}
+const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+let tipt;$('map').onclick=e=>{const b=$('map').getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top,near=HOLES.map(([,,g],i)=>[Math.hypot(g[0]*K+TX-X,g[1]*K+TY-Y),i,g]).sort((p,q)=>p[0]-q[0])[0],T=$('tip');
+ if(!hrs.length||near[0]>38){T.hidden=true;return}const x=hrs[sel],c=x.w<CALM?'':plays(near[1],x.d);T.textContent=ord(near[1]+1)+': '+(c==='into'?'into the wind':c==='down'?'downwind':c?'crosswind':'no wind to speak of')+(sel?' at '+h12(+x.t.slice(11,13)):'');
+ T.hidden=false;const w=T.offsetWidth/2+8;T.style.left=Math.max(w,Math.min(b.width-w,near[2][0]*K+TX))+'px';T.style.top=near[2][1]*K+TY+'px';clearTimeout(tipt);tipt=setTimeout(()=>T.hidden=true,4000)};
 /* ---- weather ---- */
 let wx=null,day=null,sel=0,hrs=[];
 function shape(j){ // Open-Meteo answer -> rows from this hour on
@@ -168,11 +242,11 @@ function sentence(i){const x=hrs[i],n=now(),h=+x.t.slice(11,13),tom=x.t.slice(0,
   if(mx.w>=x.w+8)s+=` Picking up to ${Math.round(mx.w)} by ${h12(+mx.t.slice(11,13))}.`;else if(mn.w<=x.w-8)s+=` Easing to ${Math.round(mn.w)} by ${h12(+mn.t.slice(11,13))}.`;
   if(wet)s+=` Rain about from ${h12(+wet.t.slice(11,13))}.`}
  return s}
-function pick(i,user){sel=i;const x=hrs[i];W0={k:x.w,d:x.d};[...$('rail').querySelectorAll('.hr')].forEach((b,q)=>b.setAttribute('aria-pressed',q===i));
+function pick(i,user){sel=i;const x=hrs[i];W0={k:x.w,d:x.d,r:x.r};light(x,i);$('tip').hidden=true;$('wet').hidden=!(still&&x.r>=.2);$('wet').textContent=`Rain, ${x.r.toFixed(1)} mm`;[...$('rail').querySelectorAll('.hr')].forEach((b,q)=>b.setAttribute('aria-pressed',q===i));
  $('say').textContent=sentence(i);const by={into:[],across:[],down:[]};
  HOLES.forEach((_,q)=>{const c=x.w<CALM?'across':plays(q,x.d);by[c].push(q+1);$('l'+q).setAttribute('class','ln '+c);$('g'+q).setAttribute('class','g '+c)});
  const h=+x.t.slice(11,13);$('ph').textContent=i?`How the holes play at ${h12(h)}`:'How the holes play right now';
- $('play').innerHTML=x.w<CALM?'<li class="across" style="grid-template-columns:14px 1fr"><b>Not enough wind to matter on any hole.</b></li>':[['into','Into the wind'],['down','Downwind'],['across','Crosswind']].filter(([c])=>by[c].length).map(([c,l])=>`<li class="${c}"><b>${l}</b><span>${by[c].join(' ')}</span></li>`).join('');
+ $('play').innerHTML=x.w<CALM?'<li><b>Not enough wind to matter on any hole.</b></li>':[['into','Into the wind'],['down','Downwind'],['across','Crosswind']].filter(([c])=>by[c].length).map(([c,l])=>`<li class="${c}"><b>${l}</b><span>${by[c].map(n=>`<i>${n}</i>`).join('')}</span></li>`).join('');
  if(still)streaks(.4);if(user)$('rail').children[0]&&$('rail').querySelectorAll('.hr')[i].scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'})}
 const ARW='<svg viewBox="0 0 24 24" style="transform:rotate(DEGdeg)"><path d="M12 2.500l6.500 17L12 16l-6.500 3.500z"/></svg>';
 function rail(){let o='',d=hrs[0].t.slice(0,10);hrs.forEach((x,i)=>{const h=+x.t.slice(11,13),q=x.t.slice(0,10);if(q!==d){d=q;o+=`<span class="nd">${wd(q,{weekday:'short'})}</span>`}
@@ -203,40 +277,89 @@ function comp(){const n=now(),C=day?.comps?.[n.day];$('comp').hidden=!C||!C.n||!
  $('compn').textContent='Today’s comp: '+C.n;const d=(C.at||'').slice(0,10);
  $('comps').textContent=(C.a?C.a+'. ':'')+(d===n.day?'':`As listed on ${wd(d)}. The timesheet has any late changes.`);$('comps').hidden=!$('comps').textContent}
 const UV=u=>u<3?'Low':u<6?'Moderate':u<8?'High':u<11?'Very high':'Extreme';
-function rows(){let o='';const n=now();
- if(hrs.length){const a=hrs.slice(0,24),mm=a.reduce((s,x)=>s+x.r,0),pk=a.reduce((m,x)=>(x.r>m.r?x:m),a[0]),pp=Math.max(...a.map(x=>x.p||0)),hh=+pk.t.slice(11,13);
-  o+=row('Rain, next 24 hours',mm>=.2?`Most likely around ${h12(hh)}${pk.t.slice(0,10)!==n.day?' tomorrow':''}`:pp>=20?`${Math.round(pp)}% chance of a shower`:'',mm<.2?'None forecast':mm<1?'Under 1 mm':`About ${Math.round(mm)} mm`)}
- const G=day?.gauge;if(G){const yes=G.date===addDay(n.day,-1);o+=row(yes?'Rain, yesterday':`Rain, ${wd(G.date)}`,`6th hole gauge. ${G.week} mm over 7 days, ${G.month} mm for ${G.monthName}.`,(+G.mm?(+G.mm).toFixed(1).replace(/\.0$/,''):'0')+' mm')}
- const D=wx?.daily,i=D?D.time.indexOf(n.day):-1;if(i>=0){const u=D.uv_index_max?.[i];if(u!=null&&n.h<17)o+=row('UV peak',Math.round(u)>=3?'Hat and sunscreen':'',`${Math.round(u)} ${UV(Math.round(u))}`);
-  o+=row('Sunset','',hm(D.sunset[i]))}
- $('wx').innerHTML=o;$('wx').parentNode.hidden=!o}
+function rows(){let o='';const n=now(),D=wx?.daily,i=D?D.time.indexOf(n.day):-1;if(i>=0){const u=D.uv_index_max?.[i];if(u!=null&&n.h<17)o+=`<div>UV peak<b>${Math.round(u)} ${UV(Math.round(u))}</b>${Math.round(u)>=3?'Hat and sunscreen':'Low all day'}</div>`;
+  if(D.sunset?.[i])o+=`<div>Sunset<b>${hm(D.sunset[i])}</b>${o?'':'Tonight'}</div>`}
+ $('wx').innerHTML=o;$('wx').hidden=!o}
+/* ---- rain. Everything measured is the 6th hole gauge (SpecConnect, through the day file). The only forecast figure says so ---- */
+const f1=v=>(+v).toFixed(1).replace(/\.0$/,''),ok=v=>v!=null&&v!==''&&isFinite(+v),shown={};
+function count(el,id,to){const from=shown[id]??0;shown[id]=to;if(still||from===to||document.hidden){el.textContent=f1(to);return}const t0=performance.now(),dp=f1(to).includes('.')?1:0,go=t=>{const q=Math.min(1,Math.max(0,(t-t0)/800)),v=from+(to-from)*(1-(1-q)**3);if(q<1){el.textContent=v.toFixed(dp);requestAnimationFrame(go)}else el.textContent=f1(to)};el.textContent=f1(from);requestAnimationFrame(go);setTimeout(()=>{if(shown[id]===to)el.textContent=f1(to)},1000)}   // a slow or paused phone must never be left showing a part-counted figure
+function jar(mm,mean,name){const S=Math.ceil(Math.max(mean*1.25,mm*1.12,25)/25)*25,Y=v=>224-v/S*204,st=S>150?50:25,ay=Y(mean);let t='';for(let v=0;v<=S;v+=st){const y=Y(v);t+=`<path class="tk" d="M42 ${y}h${v%50?9:14}"/>`+(Math.abs(y-ay)>22?`<text x="34" y="${y+4.5}" text-anchor="end">${v}</text>`:'')}
+ const had=$('lev'),w='M-64 0'+'q16 -5 32 0t32 0'.repeat(4)+'V260H-64Z';$('jart').textContent=`${name} so far: ${f1(mm)} mm. Long-term average for the month: ${f1(mean)} mm.`;
+ if(!had)$('jarin').innerHTML='<clipPath id="tube"><path d="M42 12V212q0 16 16 16h26q16 0 16-16V12z"/></clipPath><path class="gl" d="M42 12V212q0 16 16 16h26q16 0 16-16V12z"/><g clip-path="url(#tube)"><g id="lev" style="transform:translateY(232px)"><path class="wv b" fill="var(--rain)" opacity=".45" d="'+w+'" /><path class="wv" fill="var(--rain)" opacity=".92" transform="translate(0 2)" d="'+w+'"/></g></g><g id="mk"></g><path class="rim" d="M37 9h5V212q0 16 16 16h26q16 0 16-16V9h4"/>';
+ $('mk').innerHTML=t+`<path class="av" d="M38 ${ay}H100"/><text class="at" x="34" y="${ay-2}" text-anchor="end">avg</text><text class="at" x="34" y="${ay+11.5}" text-anchor="end">${Math.round(mean)}</text>`;
+ const set=()=>$('lev').style.transform=`translateY(${mm>0?Math.min(224,Y(mm)):236}px)`;had||still?set():requestAnimationFrame(()=>requestAnimationFrame(set))}
+function strip(G){const V=Object.fromEntries((Array.isArray(G?.days)?G.days:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x?.d)).map(x=>[x.d,ok(x.mm)?+x.mm:null])),ks=Object.keys(V).sort();$('days').hidden=ks.length<2;if(ks.length<2)return null;
+ const end=ks[ks.length-1],D=Array.from({length:14},(_,i)=>addDay(end,i-13)).filter(d=>d>=ks[0]),mx=Math.max(5,...D.map(d=>V[d]||0)),sum=D.reduce((t,d)=>t+(V[d]||0),0),gaps=D.filter(d=>V[d]==null).length,H=$('days').querySelector('h3');
+ H.firstChild.textContent=end>=addDay(now().day,-1)?`Last ${D.length} days`:`${D.length} days to ${wd(end,{day:'numeric',month:'short'})}`;const all=`${f1(sum)} mm in all${gaps?', '+gaps+(gaps===1?' day':' days')+' missed':''}`;$('dayr').textContent=all;
+ const say=d=>wd(d,{weekday:'short',day:'numeric',month:'short'}).replace(',','')+': '+(V[d]==null?'no reading':f1(V[d])+' mm'),old=$('bars').dataset.k===JSON.stringify([D,V]);if(!old){$('bars').dataset.k=JSON.stringify([D,V]);
+  $('bars').innerHTML=D.map((d,i)=>`<button aria-pressed="false" aria-label="${say(d)}" class="${V[d]==null?'no':''}"><span class="c"><i style="--i:${i};${V[d]==null?'':`height:${V[d]?Math.max(3,V[d]/mx*100).toFixed(1):0}%`}"></i></span>${+d.slice(8)}</button>`).join('');
+  const B=[...$('bars').children],put=i=>{B.forEach((b,q)=>b.setAttribute('aria-pressed',q===i));$('dayr').textContent=i<0?all:say(D[i])};B.forEach((b,i)=>{b.onclick=()=>put(b.getAttribute('aria-pressed')==='true'&&!matchMedia('(hover:hover)').matches?-1:i);b.onpointerenter=e=>{if(e.pointerType==='mouse')put(i)}});$('bars').onpointerleave=e=>{if(e.pointerType==='mouse')put(-1)};
+  const up=()=>$('bars').classList.remove('pre');if(still||!window.IntersectionObserver)up();else{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){up();o.disconnect()}},{threshold:.4});o.observe($('bars'))}}
+ return D.filter(d=>V[d]>=.2).map(d=>[d,V[d]]).pop()||null}
+function rain(){const n=now(),G=day?.gauge,has=G&&ok(G.mm)&&/^\d{4}-\d\d-\d\d$/.test(G.date||''),a=hrs.slice(0,24);$('rain').hidden=!has&&!a.length;$('rain').querySelector('.top2').hidden=!has;if($('rain').hidden)return;
+ const wet=has?strip(G):($('days').hidden=true,null),tile=(l,v,u,id)=>`<div>${l}<b>${id?`<span id="${id}">${v}</span>`:v}${v==='–'?'':'<i>mm</i>'}</b>${u}</div>`;let T='';$('lit').hidden=$('rsrc').hidden=true;
+ if(has){const yes=G.date===addDay(n.day,-1),mm=+G.mm,m=MN.indexOf(G.monthName),mon=ok(G.month)?+G.month:null,mean=BOM[m],cur=m===+n.day.slice(5,7)-1,
+   left=m<0?0:new Date(Date.UTC(+n.day.slice(0,4),m+1,0)).getUTCDate()-(+G.date.slice(5,7)===m+1?+G.date.slice(8):0);   /* left = days of the month after the last reading */
+  count($('rbig'),'big',mm);
+  $('rlab').innerHTML=(yes?'Rain yesterday':'Rain on '+wd(G.date,{weekday:'long',day:'numeric',month:'long'}).replace(',',''))+`<small>6th hole gauge${yes?'':', latest reading'}</small>`;
+  T+=tile('Last 7 days',ok(G.week)?f1(G.week):'–',yes?'to yesterday':'to '+wd(G.date,{day:'numeric',month:'short'}),'t7');
+  const J=mean&&mon!=null;$('jar').style.display=J?'':'none';$('avg').hidden=!J;
+  if(mon!=null)T+=tile(G.monthName,f1(mon),!left?'in all':yes?'so far':'to '+wd(G.date,{day:'numeric',month:'short'}),'tm');
+  if(J){const pc=Math.round(mon/mean*100),go=cur&&left?`, with ${left} ${left===1?'day':'days'} to go`:'';
+   $('avg').innerHTML=mon>=mean?`${G.monthName} ${cur&&left?'is ':'went '}${cur&&left?'already ':''}past its long-term average of ${f1(mean)}\u00a0mm${go}.`:`${G.monthName} ${cur&&left?'is at':'came in at'} <b>${pc}%</b> of its long-term average, ${f1(mean)}\u00a0mm${go}.`;
+   jar(mon,mean,G.monthName);$('rsrc').hidden=false;$('rsrc').textContent='Long-term average: Bureau of Meteorology, Cranbourne Botanic Gardens (086375), 1990 to 2020.'}
+  const L=mm*145371;if(L>=1000){$('lit').hidden=false;$('lit').textContent=`${yes?'Yesterday’s':'That day’s'} rain put about ${L>=1e6?(L/1e6).toFixed(1)+' million':(Math.round(L/1e3)*1e3).toLocaleString('en-AU')} litres on the fairways.`}
+  else if(mm<.2&&wet){$('lit').hidden=false;$('lit').textContent=`Last rain: ${f1(wet[1])} mm on ${wd(wet[0],{weekday:'long',day:'numeric',month:'long'}).replace(',','')}.`}}
+ if(a.length){const mm=a.reduce((t,x)=>t+x.r,0),pk=a.reduce((m,x)=>x.r>m.r?x:m,a[0]),pp=Math.max(...a.map(x=>x.p||0)),hh=+pk.t.slice(11,13);
+  T+=tile('Next 24 hrs',mm<.2?'0':mm<1?'&lt;1':Math.round(mm),'forecast');
+  const nx=mm>=.2?`Next rain: most likely ${pk===a[0]?'now':'around '+h12(hh)+(pk.t.slice(0,10)!==n.day?' tomorrow':'')}.`:pp>=20?`${Math.round(pp)}% chance of a shower in the next 24 hours.`:'';if(nx){const l=$('lit');l.textContent=(l.hidden?'':l.textContent+' ')+nx;l.hidden=false}}
+ else T+=tile('Next 24 hrs','–','no forecast');
+ $('tiles').innerHTML=T;if(has){if($('t7')&&ok(G.week))count($('t7'),'t7',+G.week);if($('tm'))count($('tm'),'tm',+G.month)}}
 /* ---- the day file from the shed ---- */
 const JOB=[['greens',['mow_greens','roll_greens','sand_greens'],'Greens',a=>cap([a.mow_greens&&'mowing',a.roll_greens&&'rolling',a.sand_greens&&'a light dusting of sand'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1'))],
  ['app',['mow_approaches'],'Approaches',()=>'Mowing'],['fw',['mow_fairways'],'Fairways',()=>'Mowing'],['tee',['mow_tees'],'Tees',()=>'Mowing'],['sur',['mow_surrounds'],'Green surrounds',()=>'Mowing'],['ro',['mow_rough'],'Rough',()=>'Mowing'],['bk',['rake_bunkers'],'Bunkers',()=>'Raking'],['ho',['new_holes','trim_holes'],'Holes and tees',a=>a.new_holes?'New holes, tees moved':'Tees moved']];
 function shed(){const n=now(),J=day?.jobs?.[n.day],a=Object.fromEntries((J||[]).map(k=>[k,1])),o=day?.comps?.[n.day]?.c?'':JOB.filter(j=>j[1].some(k=>a[k])).map(j=>row(j[2],'',j[3](a),1)).join('');
  $('joblist').innerHTML=o;$('jobs').hidden=!o}
 /* ---- one fact a day ---- */
-const FACTS=[{"t":"There are 88 bunkers on the 18 holes. Put together they cover more ground than all 18 greens."},{"t":"An average green here holds somewhere between 40 and 110 million grass shoots. All 18 together, about a billion."},{"t":"There are more than 5 km of bunker edges on the course. All of them have to be trimmed."},{"t":"If you mowed all 18 greens once with a walk-behind mower, you’d walk about 18 km."},{"t":"We cut around 3,700 fresh holes in the greens every year."},{"t":"The 4th is our biggest green at about 810 m². You could fit the 18th inside it more than twice."},{"t":"The fairways cover about 14.5 hectares. That’s 20 soccer pitches of couch."},{"t":"One full cut of the fairways is about 57 km of mowing. Laid out straight, it would take you from here past the city."},{"t":"There are about 700 sprinklers out on the course, and every one has its own number."},{"t":"More than 10 km of irrigation main and stormwater pipe runs under the course, and that’s only what we’ve mapped so far."},{"t":"There are more than 100 drainage pits on the course feeding over 30 outfalls."},{"t":"One millimetre of rain on our fairways is about 145,000 litres of water."},{"t":"The greens were mown on more than 250 days in 2026."},{"t":"A typical cut takes about 110 litres of clippings off the 18 greens. That’s around 11 buckets."},{"t":"The tees cover more ground than the greens: about 1.1 hectares against 0.95."},{"t":"All 18 greens together are less than one hectare."},{"t":"The hole is 108 mm wide and has to be at least 101.6 mm deep. Every one is cut by hand."},{"t":"Our greens are creeping bentgrass. It spreads sideways with runners along the surface, which is how a repaired pitch mark closes over."},{"t":"Our fairways are couch, a warm-season grass. It runs on heat, so it fires up in summer and goes off colour in winter."},{"t":"The golden rule of mowing: never take more than a third of the leaf off in one cut. It works for your lawn too."},{"t":"Fresh grass clippings are mostly water, around four fifths of their weight."},{"t":"Not all the dew on a green comes from the air. Some of it is water the grass pushes out through its leaf tips overnight."},{"t":"On weekends the first of the crew are in at 5 am, well before the first group tees off."},{"t":"There are four kinds of turf in play here: bentgrass greens, couch fairways and tees, fescue rough and a ryegrass driving range."},{"t":"The greens grow best in the high teens to low twenties. The fairways are happiest around 30°. On a hot day the fairways love it and the greens don’t.","m":[11,12,1,2,3]},{"t":"If there’s frost and we hold you off, this is why: walking on frozen grass crushes the leaf, and the footprints can stay for weeks.","m":[6,7,8]},{"t":"In winter the couch fairways all but stop growing. A divot taken in July waits until spring to fill in, so sand it.","m":[5,6,7,8]}];
-function fact(){const n=now(),mo=+n.day.slice(5,7),G=day?.gauge;let t;
- if(G&&+G.mm>=8&&G.date===addDay(n.day,-1))t=`Yesterday’s ${(+G.mm).toFixed(1).replace(/\.0$/,'')} mm put about ${(G.mm*145371/1e6).toFixed(1)} million litres of water on our fairways alone.`;
- else{const F=FACTS.filter(f=>!f.m||f.m.includes(mo)),i=Math.floor(Date.parse(n.day+'T12:00:00Z')/864e5);t=F[(+(Q.get('f')??i))%F.length].t}
- $('facttext').textContent=t}
-async function pins(){if(!(day?.pins||Q.get('pins')))return;try{const p=await(await fetch('https://andranf.github.io/ranfurlie-greens/pins/today.json?v='+Date.now())).json();if(p.date!==now().day&&!Q.get('pins'))return;
- $('pinlist').innerHTML=Array.from({length:18},(_,i)=>{const x=p.pins[i+1];return x?`<li><b>${i+1}</b>${x.on} m on<br>${x.from} m ${x.side==='L'?'left':'right'}</li>`:''}).join('');$('pins').hidden=false}catch(e){}}
+const FACTS=[{"t":"There are 88 bunkers on the 18 holes. Put together they cover more ground than all 18 greens."},{"t":"An average green here holds somewhere between 40 and 110 million grass shoots. All 18 together, about a billion."},{"t":"There are more than 5 km of bunker edges on the course. All of them have to be trimmed."},{"t":"If you mowed all 18 greens once with a walk-behind mower, you’d walk about 18 km."},{"t":"We cut around 3,700 fresh holes in the greens every year."},{"t":"The 4th is our biggest green at about 810 m². You could fit the 18th inside it more than twice."},{"t":"The fairways cover about 14.5 hectares. That’s 20 soccer pitches of couch."},{"t":"One full cut of the fairways is about 57 km of mowing. Laid out straight, it would take you from here past the city."},{"t":"There are about 700 sprinklers out on the course, and every one has its own number."},{"t":"More than 10 km of irrigation main and stormwater pipe runs under the course, and that’s only what we’ve mapped so far."},{"t":"There are more than 100 drainage pits on the course feeding over 30 outfalls."},{"t":"One millimetre of rain on our fairways is about 145,000 litres of water."},{"t":"The greens were mown on more than 250 days in 2026."},{"t":"The tees cover more ground than the greens: about 1.1 hectares against 0.95."},{"t":"All 18 greens together are less than one hectare."},{"t":"The hole is 108 mm wide and has to be at least 101.6 mm deep. Every one is cut by hand."},{"t":"Our greens are creeping bentgrass. It spreads sideways with runners along the surface, which is how a repaired pitch mark closes over."},{"t":"Our fairways are couch, a warm-season grass. It runs on heat, so it fires up in summer and goes off colour in winter."},{"t":"The golden rule of mowing: never take more than a third of the leaf off in one cut. It works for your lawn too."},{"t":"Fresh grass clippings are mostly water, around four fifths of their weight."},{"t":"Not all the dew on a green comes from the air. Some of it is water the grass pushes out through its leaf tips overnight."},{"t":"On weekends the first of the crew are in at 5 am, well before the first group tees off."},{"t":"There are four kinds of turf in play here: bentgrass greens, couch fairways and tees, fescue rough and a ryegrass driving range."},{"t":"The greens grow best in the high teens to low twenties. The fairways are happiest around 30°. On a hot day the fairways love it and the greens don’t.","m":[11,12,1,2,3]},{"t":"If there’s frost and we hold you off, this is why: walking on frozen grass crushes the leaf, and the footprints can stay for weeks.","m":[6,7,8]},{"t":"In winter the couch fairways all but stop growing. A divot taken in July waits until spring to fill in, so sand it.","m":[5,6,7,8]},{"t":"Swamp wallabies turn up in the public records near here far more than eastern grey kangaroos: 6,390 records against 289 within 5 km since 2000."},{"t":"The southern brown bandicoot is listed as endangered. There are 2,786 public records of it within 5 km since 2000."},{"t":"Old red gums grow hollows, and hollows are homes. Galahs, rosellas, wood ducks and possums all use them."},{"t":"Long rough helps butterflies. Common brown caterpillars feed on the grasses."},{"t":"An old log left where it falls is a nursery. Golden stag beetle grubs live in the rotting wood."},{"t":"A blotched blue-tongue is harmless, slow, and good at eating snails."}];
+function fact(){const n=now(),mo=+n.day.slice(5,7),F=FACTS.filter(f=>!f.m||f.m.includes(mo)),i=Math.floor(Date.parse(n.day+'T12:00:00Z')/864e5);$('facttext').textContent=F[(+(Q.get('f')??i))%F.length].t}
+/* ---- today's pins: off until pins is true in the day file, or ?pins for a look. Drawn here from the outlines. Never slope, and never a link to the pins page ---- */
+let nine=0,PN=null;const ZN={F:'Front',M:'Middle',B:'Back'};
+const outline=P=>{const q=P.map(([x,y])=>[x,38.5-y]),m=(a,b)=>`${((a[0]+b[0])/2).toFixed(2)} ${((a[1]+b[1])/2).toFixed(2)}`;return'M'+m(q[q.length-1],q[0])+q.map((p,i)=>`Q${p[0].toFixed(2)} ${p[1].toFixed(2)} ${m(p,q[(i+1)%q.length])}`).join('')+'Z'};
+function pinDraw(){const{p,g}=PN;$('pins').querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===nine));
+ $('pinlist').innerHTML=Array.from({length:9},(_,i)=>i+1+nine).map(h=>{const x=p[h],G=g?.[h];if(!x)return'';const X=+x.x,Y=38.5-x.y;
+  return`<li><b>${h}</b>${G&&ok(x.x)&&ok(x.y)?`<svg viewBox="-17.5 -3 35 42" aria-hidden="true"><path class="gr" d="${outline(G.poly)}"/><path class="po" d="M${X} ${Y}v-8"/><path class="fl" d="M${X} ${Y-8}l5 1.8l-5 1.8z"/><circle class="cu" cx="${X}" cy="${Y}" r="1"/></svg>`:'<br><br>'}${ZN[x.zone]?`<em>${ZN[x.zone]}</em><br>`:''}${+x.on} m on<br>${+x.from} m from ${x.side==='L'?'left':'right'}</li>`}).join('')}
+async function pins(){if(!(day?.pins===true||Q.has('pins'))){$('pins').hidden=true;return}try{const[a,b]=await Promise.allSettled([get(PINF+'today.json?v='+Date.now()),PN?.g?{greens:PN.g}:get(PINF+'greens.json')]);if(a.status!=='fulfilled'||!a.value.pins||(a.value.date!==now().day&&!Q.has('pins'))){$('pins').hidden=true;return}
+ PN={p:a.value.pins,g:b.status==='fulfilled'?b.value.greens:null};pinDraw();$('pins').hidden=false}catch(e){}}
+$('pins').querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b&&PN){nine=+b.dataset.n;pinDraw()}};
+/* ---- the field book: latest finds first, then what's about this month ---- */
+const LIB=new Promise(y=>{const e=document.createElement('script');e.src='book/season.js';e.onload=()=>y(window.RF?.sp?window.RF:null);e.onerror=()=>y(null);document.head.append(e)});
+async function fbook(){const L=await LIB;if(!L)return;let b=null;try{b=await get(BOOKF+'?v='+Date.now());if(!b||typeof b.found!=='object'||!Array.isArray(b.latest))throw 0;localStorage.setItem('rbook',JSON.stringify({...b,v:undefined}))}catch(e){if(!b?.latest)try{b=JSON.parse(localStorage.getItem('rbook'))}catch(e){}}
+ const n=now(),F=b?.found||{},A=(b?.latest||[]).filter(x=>L.sp[x.k]&&L.sp[x.k][1]!=='pest'),ago=d=>{const q=Math.round((Date.parse(n.day)-Date.parse(d))/864e5);return q<=0?'today':q===1?'yesterday':q<15?q+' days ago':wd(d,{day:'numeric',month:'short'})},name=k=>L.sp[k][0].replace(/^(Australian|Eurasian) /,''),low=w=>w[0].toLowerCase()+w.slice(1),hid=['bandicoot','orchid'];
+ const T=[],on=new Set;A.forEach(x=>{if(!on.has(x.k)&&T.length<4){on.add(x.k);T.push([x.k,(x.w&&!hid.includes(x.k)?x.w+', ':'Seen ')+ago(x.d)])}});(L.month[+n.day.slice(5,7)]||[]).forEach(([k])=>{if(!on.has(k)&&T.length<6&&!hid.includes(k)){on.add(k);T.push([k,'Look out for it this month'])}});
+ const c=Object.keys(F).filter(k=>L.sp[k]).length,l=A[0];$('fbl').textContent=!b?'The wildlife and plants on the course.':c?`${c} species recorded on the course.`+(l?` Last find: ${name(l.k)}, ${l.w&&!hid.includes(l.k)?low(l.w)+', ':''}${ago(l.d)}.`:''):'The book has just opened. Be the first to log a find.';
+ $('fbr').innerHTML=T.map(([k,t])=>`<a href="book/#${k}" style="background:${L.col[L.sp[k][1]]}"><img src="book/art/${k}.webp" alt="" loading="lazy" decoding="async">${name(k)}<small></small></a>`).join('');[...$('fbr').children].forEach((a,i)=>a.querySelector('small').textContent=T[i][1]);
+ const f=L.facts[Math.floor(Date.parse(n.day+'T12:00:00Z')/864e5)%L.facts.length];$('fbf').textContent=f?f.t:'';$('fb').hidden=false}
 function stat(ok,t){$('stat').style.setProperty('--dot',ok?'#34c759':'#ff9500');$('stat').textContent=t}
 async function get(u,ms=9000){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
 async function load(){const n=now(),nice=wd(n.day,{weekday:'long',day:'numeric',month:'long'}).replace(',','');
  const[a,b]=await Promise.allSettled([get(WXU),get(DAY+'?v='+Date.now())]);
- if(b.status==='fulfilled')day=b.value;let live=a.status==='fulfilled';
+ if(b.status==='fulfilled'){day=b.value;try{localStorage.setItem('day',JSON.stringify(day))}catch(e){}}else if(!day)try{day=JSON.parse(localStorage.getItem('day'))}catch(e){}
+ let live=a.status==='fulfilled';
  if(live){wx=a.value;try{localStorage.setItem('wx',JSON.stringify(wx))}catch(e){}}
  else if(day?.wx){wx=day.wx}else{try{wx=JSON.parse(localStorage.getItem('wx'))}catch(e){}}
  hrs=wx?shape(wx):[];
  if(hrs.length){rail();pick(Math.min(sel,hrs.length-1))}else{$('say').textContent='The forecast isn’t loading. Check your signal and pull down to try again.';$('playing').hidden=true;$('rail').hidden=true}
  if(hrs.length){$('playing').hidden=$('rail').hidden=false}
  stat(live,live?nice:hrs.length?nice+', older forecast':'No signal');
- rows();alerts(live);comp();shed();fact();pins()}
+ rain();rows();alerts(live);comp();shed();fact();pins();fbook()}
 let fw=innerWidth;addEventListener('resize',()=>{if(innerWidth>=900||innerWidth!==fw){fw=innerWidth;fit()}});fit();   // a phone hiding its address bar only changes the height: leave the map alone
-$('air').querySelector('img').onload=fit;load();if(still)streaks(.4);else requestAnimationFrame(loop);
+$('air').querySelector('img').onload=fit;load();
+$('store').onclick=()=>$('keep').showModal();$('keep').onclick=e=>{if(e.target===$('keep')||e.target.closest('.x'))$('keep').close()};
+if(TEE.on||Q.has('book')){const a=$('book').querySelector('a');a.href=TEE.url;if(!TEE.on)a.append(' (draft link, not live yet)');$('book').hidden=false}
+/* sections ease in as they're reached */
+if(!still&&window.IntersectionObserver){const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('main>section').forEach(x=>{if(x.id!=='rain'){x.classList.add('rv');o.observe(x)}})}
+if(still)streaks(.4);else requestAnimationFrame(loop);
 setInterval(load,15*6e4);let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>5*6e4){seen=Date.now();load()}});
 </script>
 </body>
