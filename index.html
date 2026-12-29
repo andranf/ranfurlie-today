@@ -99,10 +99,10 @@ h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
 @media(prefers-color-scheme:dark){#ask{background:#0b5a4c}}
 #fact p{font-size:20px;line-height:1.32;font-weight:600;letter-spacing:-.015em;margin-top:7px;text-wrap:pretty}
 /* pins */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border-radius:13px;padding:3px;margin-top:13px}.seg button{min-height:42px;border-radius:10px;font-weight:600;font-size:16px;color:var(--sec)}.seg [aria-pressed=true]{background:var(--group);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.16)}
-#pins ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}#pins li{position:relative;background:var(--sheet);border-radius:16px;padding:9px 5px 11px;font-size:clamp(12.6px,3.5vw,14px);line-height:1.32;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
-#pins li>b{position:absolute;left:11px;top:7px;font-size:19px}#pins svg{display:block;width:100%;height:112px;margin:12px 0 6px}#pins .gr{fill:#9fce94;stroke:#5f9a58;stroke-width:.35}@media(prefers-color-scheme:dark){#pins .gr{fill:#3f7046;stroke:#6fa873}}#pins .fl{fill:#d7261e}#pins .po{stroke:var(--ink);stroke-width:.5;stroke-linecap:round}#pins .cu{fill:var(--ink)}
-#pins em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;background:var(--group);border-radius:8px;padding:2px 8px;margin-bottom:4px;box-shadow:inset 0 0 0 1px var(--sep)}
+#pins{display:grid;gap:12px;margin:8px 0 6px}#pins h2{font-size:24px;padding:0 2px}#pins .sub{padding:0 2px;margin-top:2px}
+#pinr{display:grid;grid-auto-flow:column;grid-auto-columns:124px;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 16px}#pinr::-webkit-scrollbar{display:none}
+#pinr a{scroll-snap-align:start;color:var(--ink);text-decoration:none;background:var(--group);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sep);font-variant-numeric:tabular-nums}#pinr span{display:block;position:relative;aspect-ratio:1/1.12;background:#4a6a3c}#pinr svg{position:absolute;inset:0;width:100%;height:100%;display:block}#pinr span b{position:absolute;left:10px;top:6px;color:#fff;font-size:24px;line-height:1.1;letter-spacing:-.04em;text-shadow:0 1px 6px rgba(10,30,10,.7)}
+#pinr p{padding:7px 11px 10px;font-size:14.5px;line-height:1.25;color:var(--sec)}#pinr p b{display:block;font-size:20px;letter-spacing:-.03em;color:var(--ink)}#pinr i{font-style:normal;font-size:14.5px;letter-spacing:-.01em;margin-left:2px}
 /* field book strip */
 #fb{display:grid;gap:12px;margin:8px 0 6px}#fb h2{font-size:24px;padding:0 2px}#fb .sub{padding:0 2px;margin-top:2px}
 #fbr{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 16px}#fbr::-webkit-scrollbar{display:none}
@@ -151,8 +151,8 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-heigh
 
  <section class="grp" id="comp" hidden><h2 id="compn"></h2><p class="sub" id="comps"></p></section>
 
- <section class="grp" id="pins" hidden><h2>Today’s pins</h2><p class="sub">Metres on from the front, and in from the nearest side. The front of the green is at the bottom.</p>
-  <div class="seg" role="group" aria-label="Which nine"><button data-n="0" aria-pressed="true">Front 9</button><button data-n="9" aria-pressed="false">Back 9</button></div><ol id="pinlist"></ol></section>
+ <section id="pins" hidden><div><h2>Today’s pins</h2><p class="sub" id="pinsub"></p></div>
+  <div id="pinr"></div><a class="bt go" href="pins/">See every green</a></section>
 
  <section class="grp" id="playing"><h2 id="ph">How the holes play</h2><ul id="play"></ul></section>
 
@@ -361,15 +361,15 @@ function season(L){const n=now(),m=+n.day.slice(5,7),i=Math.floor(Date.parse(n.d
   $('nowb').innerHTML=P.slice(0,3).map(k=>`<a href="book/#${k}"><img src="book/art/${k}.webp" alt="" loading="lazy" decoding="async">${nm(k)}</a>`).join('');
   $('nowc').innerHTML=S.map(k=>`<button class="pb" data-call="${k}" aria-pressed="false" aria-label="Play the call: ${nm(k)}"><img src="book/art/${k}.webp" alt="" loading="lazy" decoding="async"><span>${nm(k)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14l11-7z"/><path class="s" d="M7 6h4v12H7zM13 6h4v12h-4z"/></svg></button>`).join('')}}
 $('nowc').onclick=e=>{const b=e.target.closest('[data-call]');if(b)window.RF.play(b,`book/calls/${b.dataset.call}.m4a`)};
-/* ---- today's pins: off until pins is true in the day file, or ?pins for a look. Drawn here from the outlines. Never slope, and never a link to the pins page ---- */
-let nine=0,PN=null;const ZN={F:'Front',M:'Middle',B:'Back'};
-const outline=P=>{const q=P.map(([x,y])=>[x,38.5-y]),m=(a,b)=>`${((a[0]+b[0])/2).toFixed(2)} ${((a[1]+b[1])/2).toFixed(2)}`;return'M'+m(q[q.length-1],q[0])+q.map((p,i)=>`Q${p[0].toFixed(2)} ${p[1].toFixed(2)} ${m(p,q[(i+1)%q.length])}`).join('')+'Z'};
-function pinDraw(){const{p,g}=PN;$('pins').querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===nine));
- $('pinlist').innerHTML=Array.from({length:9},(_,i)=>i+1+nine).map(h=>{const x=p[h],G=g?.[h];if(!x)return'';const X=+x.x,Y=38.5-x.y;
-  return`<li><b>${h}</b>${G&&ok(x.x)&&ok(x.y)?`<svg viewBox="-17.5 -3 35 42" aria-hidden="true"><path class="gr" d="${outline(G.poly)}"/><path class="po" d="M${X} ${Y}v-8"/><path class="fl" d="M${X} ${Y-8}l5 1.8l-5 1.8z"/><circle class="cu" cx="${X}" cy="${Y}" r="1"/></svg>`:'<br><br>'}${ZN[x.zone]?`<em>${ZN[x.zone]}</em><br>`:''}${+x.on} m on<br>${+x.from} m from ${x.side==='L'?'left':'right'}</li>`}).join('')}
-async function pins(){if(!(day?.pins===true||Q.has('pins'))){$('pins').hidden=true;return}try{const[a,b]=await Promise.allSettled([get(PINF+'today.json?v='+Date.now()),PN?.g?{greens:PN.g}:get(PINF+'greens.json')]);if(a.status!=='fulfilled'||!a.value.pins||(a.value.date!==now().day&&!Q.has('pins'))){$('pins').hidden=true;return}
- PN={p:a.value.pins,g:b.status==='fulfilled'?b.value.greens:null};pinDraw();$('pins').hidden=false}catch(e){}}
-$('pins').querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b&&PN){nine=+b.dataset.n;pinDraw()}};
+/* ---- today's pins: off until pins is true in the day file, or ?pins for a look. The pictures come from pins/art.js. The page they open (pins/, on this site) has no slope on it,
+   and nothing here links to the one that does. A pin sheet that should have been replaced by now is not shown at all. ---- */
+let PN=null;const artjs=()=>window.GreenArt?1:new Promise((y,n)=>{const e=document.createElement('script');e.src='pins/art.js?v=294089a9';e.onload=y;e.onerror=n;document.head.append(e)});
+async function pins(){const show=day?.pins===true||Q.has('pins');if(!show){$('pins').hidden=true;return}
+ try{const v='?v='+Date.now(),j=u=>fetch(u,{cache:u.includes('?')?'no-store':'default'}).then(r=>{if(!r.ok)throw 0;return r.json()}),[t,g]=await Promise.all([j(PINF+'today.json'+v),PN||j(PINF+'greens.json'),artjs()]);PN=g;const n=now(),p=t.pins||{},N={F:0,M:0,B:0};
+  let due=n.day;while(![0,2,4,6].includes(new Date(due+'T12:00:00Z').getUTCDay()))due=addDay(due,-1);if(!Object.keys(p).length||t.date<due&&!(due===n.day&&n.h<7)&&!Q.has('pins')){$('pins').hidden=true;return}
+  GreenArt.define(g.greens);for(const h in p)N[p[h].zone]++;$('pinsub').textContent=(t.date===n.day?'New this morning: ':`Same as ${t.date===addDay(n.day,-1)?'yesterday':wd(t.date)}: `)+`${N.F} front, ${N.M} middle, ${N.B} back`;
+  const pv=day?.pins===true?'':'?preview';$('pins').querySelector('.bt').href='pins/'+pv;
+  $('pinr').innerHTML=Object.keys(p).sort((a,b)=>a-b).map(h=>`<a href="pins/${pv}#${h}" aria-label="Hole ${h}, ${p[h].on} on, ${p[h].from} from the ${p[h].side==='L'?'left':'right'}"><span>${GreenArt.mini(h,g.greens[h],p[h])}<b>${h}</b></span><p><b>${p[h].on}<i>on</i></b>${p[h].from} from ${p[h].side==='L'?'left':'right'}</p></a>`).join('');$('pins').hidden=false}catch(e){}}
 /* ---- the field book: latest finds first, then what's about this month ---- */
 const LIB=new Promise(y=>{const e=document.createElement('script');e.src='book/season.js';e.onload=()=>y(window.RF?.sp?window.RF:null);e.onerror=()=>y(null);document.head.append(e)});
 async function fbook(){const L=await LIB;if(!L){week(null,null);return jump()}season(L);let b=null;try{b=await get(BOOKF+'?v='+Date.now());if(!b||typeof b.found!=='object'||!Array.isArray(b.latest))throw 0;localStorage.setItem('rbook',JSON.stringify({...b,v:undefined}))}catch(e){if(!b?.latest)try{b=JSON.parse(localStorage.getItem('rbook'))}catch(e){}}

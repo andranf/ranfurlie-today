@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today’s pins at Ranfurlie</title>
+<meta name="description" content="Where the flag is on all 18 greens at Ranfurlie Golf Club today.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Today’s pins at Ranfurlie">
+<meta property="og:description" content="Where the flag is on all 18 greens today.">
+<meta property="og:image" content="https://andranf.github.io/ranfurlie-today/pins/og.jpg">
+<meta name="theme-color" content="#3c4a35">
+<link rel="icon" href="../icon-512.png"><link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="preload" as="image" href="../course.webp">
+<style>
+/* Same look as Ranfurlie today: the course from the air, one light sheet, white groups, the green in the club logo. */
+:root{color-scheme:light;--land:#3c4a35;--sheet:#f2f2f6;--group:#fff;--ink:#1d1d1f;--sec:#5b5b62;--sep:rgba(60,60,67,.16);--club:#056c5b;--clubtint:#e1efec;--note:#fff1dd;--noteink:#7a4300;--mat:rgba(250,250,252,.8);--blur:saturate(180%) blur(28px);--ease:cubic-bezier(.32,.72,0,1);--F:#e5372b;--M:#fff;--B:#1f6fe0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sheet:#1c1c1e;--group:#2a2a2d;--ink:#f5f5f7;--sec:#b4b4bc;--sep:rgba(120,120,128,.36);--club:#4fc3ac;--clubtint:#1f3d38;--note:#3b2a14;--noteink:#ffcf94;--mat:rgba(28,28,30,.76)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--sheet)}
+body{margin:0;color:var(--ink);font:500 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ol{margin:0;padding:0}ol{list-style:none}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--club);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+/* the course */
+#map{position:absolute;left:0;top:0;width:100%;height:calc(var(--drop,380px) + 30px);overflow:hidden;background:var(--land)}
+#air{position:absolute;left:0;top:0;width:1900px;height:1370px;transform-origin:0 0}#air img{width:100%;height:100%;display:block}
+#air svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#way{fill:none;stroke:#fff;stroke-linecap:round;opacity:.95}#wayb{fill:none;stroke:rgba(10,20,10,.55);stroke-linecap:round}
+#flags{position:absolute;inset:0}
+.fg{position:absolute;width:44px;height:44px;margin:-34px 0 0 -14px;border-radius:12px}
+.fg svg{display:block;width:44px;height:44px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));transition:transform .35s var(--ease);transform-origin:14px 34px}
+.fg[aria-pressed=true]{z-index:3}.fg[aria-pressed=true] svg{transform:scale(1.55)}
+.fg text{font:700 11.5px/1 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+#card{position:absolute;z-index:4;left:12px;top:calc(12px + env(safe-area-inset-top));background:var(--mat);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:20px;padding:9px 18px 10px 12px;display:flex;gap:11px;align-items:center;box-shadow:0 8px 28px -10px rgba(0,0,0,.45);color:inherit;text-decoration:none}
+#card img{height:46px;width:auto;display:block}
+@media(prefers-color-scheme:dark){#card img{filter:brightness(0) invert(1)}}
+h1{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
+#stat{font-size:14.5px;color:var(--sec)}
+main{position:relative;z-index:5;margin-top:var(--drop,380px);background:var(--sheet);border-radius:26px 26px 0 0;padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px;box-shadow:0 -10px 40px -14px rgba(0,0,0,.45)}
+.say{font-size:21px;line-height:1.28;font-weight:600;letter-spacing:-.018em;text-wrap:pretty;padding:0 2px}
+.key{display:flex;gap:16px;padding:0 2px;margin-top:8px;font-size:15.5px;font-weight:600;color:var(--sec)}.key span{display:flex;align-items:center;gap:7px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}.F{background:var(--F)}.M{background:var(--M)}.B{background:var(--B)}
+.al{border-radius:20px;padding:14px 16px 15px;background:var(--note);color:var(--noteink);font-size:16.5px;line-height:1.38}.al b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.02em;margin-bottom:3px}
+.al.hi{background:var(--club);color:#fff}@media(prefers-color-scheme:dark){.al.hi{background:#0b5a4c}}
+.al.info{background:var(--group);color:var(--ink);box-shadow:inset 0 0 0 1px var(--sep);font-weight:600}
+/* one green at a time */
+#reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none;overscroll-behavior-x:contain}#reel::-webkit-scrollbar{display:none}
+.hole{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--group);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sep);display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:1/1.12;background:#4a6a3c;overflow:hidden;color:#fff}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no{position:absolute;left:18px;top:13px;font-size:64px;line-height:1;font-weight:700;letter-spacing:-.05em;text-shadow:0 2px 14px rgba(10,30,10,.45);font-variant-numeric:tabular-nums}
+.zn{position:absolute;right:14px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(18,32,16,.62);border-radius:14px;padding:6px 13px 7px 10px;font-size:16px;font-weight:600}
+.dl{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.95}
+.cap{padding:14px 18px 17px;display:grid;gap:11px}
+.fig{display:flex;gap:26px;align-items:baseline;font-variant-numeric:tabular-nums}.fig p{font-size:17px;line-height:1.2;color:var(--sec)}.fig b{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.045em;color:var(--ink);margin-right:5px}
+.wd{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;min-height:24px}.wd svg{width:22px;height:22px;flex:none;fill:var(--ink);transition:transform .5s var(--ease)}
+/* jump to a hole */
+#nav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin-top:-4px}
+#nav button.ar{height:48px;border-radius:50%;background:var(--group);box-shadow:inset 0 0 0 1px var(--sep);display:grid;place-items:center}#nav .ar svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#nums{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+#nums button{height:34px;border-radius:11px;font-weight:600;font-size:15.5px;color:var(--sec);font-variant-numeric:tabular-nums}#nums [aria-pressed=true]{background:var(--club);color:#fff}
+@media(prefers-color-scheme:dark){#nums [aria-pressed=true]{color:#0c1f1b}}
+/* all 18 */
+h2{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.025em;padding:0 2px}
+#all{display:grid;gap:12px;margin-top:6px}#all h3{font-size:17px;font-weight:700;padding:0 2px;margin-top:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 button{display:block;width:100%;text-align:left;background:var(--group);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sep);font-variant-numeric:tabular-nums;position:relative}
+.g3 .pic{display:block;position:relative;aspect-ratio:1/1.12;background:#4a6a3c}.g3 svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g3 .pic b{position:absolute;left:9px;top:6px;color:#fff;font-size:22px;line-height:1.1;letter-spacing:-.04em;text-shadow:0 1px 6px rgba(10,30,10,.7)}
+.g3 .t{display:block;padding:7px 10px 9px;font-size:14.5px;line-height:1.25;color:var(--sec)}.g3 .t b{display:block;font-size:20px;letter-spacing:-.03em;color:var(--ink)}.g3 .t b i{font-style:normal;font-size:14.5px;letter-spacing:-.01em;margin-left:2px}
+.bt{display:grid;place-items:center;min-height:50px;border-radius:16px;font-weight:700;text-decoration:none;text-align:center;color:var(--club);background:var(--clubtint)}
+footer{color:var(--sec);font-size:14px;line-height:1.45;padding:2px 4px 0;display:grid;gap:9px}
+@media(min-width:700px) and (max-width:899px){.hole{flex-basis:460px}}
+@media(min-width:900px){
+ html{background:var(--land)}#map{position:fixed;inset:0;height:auto}
+ main{width:500px;margin:0 0 0 auto;border-radius:26px 0 0 26px;min-height:100vh;align-content:start;padding:22px 20px 28px}#reel{margin:0 -20px;padding:0 20px 2px}
+ #card{position:fixed;left:20px;top:20px}.g3 button{transition:box-shadow .2s}.g3 button:hover{box-shadow:inset 0 0 0 2px var(--club)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="map"><div id="air"><img src="../course.webp" alt=""><svg viewBox="0 0 1900 1370" aria-hidden="true"><path id="wayb"/><path id="way"/></svg></div><div id="flags" role="group" aria-label="Pick a green"></div></div>
+<a href="../" aria-label="Back to Ranfurlie today" id="card"><img src="../icon.png" alt="Ranfurlie Golf Club"><div><h1>Today’s pins</h1><p id="stat"></p></div></a>
+
+<main>
+ <div class="al hi" id="hello" hidden></div>
+ <div class="al" id="late" hidden></div>
+ <div><p class="say" id="say" aria-live="polite">Loading the pins.</p>
+  <p class="key" id="key" hidden><span><i class="dot F"></i>Front</span><span><i class="dot M"></i>Middle</span><span><i class="dot B"></i>Back</span></p></div>
+ <div id="reel" tabindex="0" role="region" aria-label="One green at a time, swipe for the next" hidden></div>
+ <div id="nav" hidden><button class="ar" id="prev" aria-label="Previous hole"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="nums" role="group" aria-label="Go to a hole"></div><button class="ar" id="next" aria-label="Next hole"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <section id="all" hidden><h2>All 18</h2><h3>Front nine</h3><ol class="g3" id="n0"></ol><h3>Back nine</h3><ol class="g3" id="n9"></ol></section>
+ <a class="bt" href="../">Weather, comp and what’s on today</a>
+ <footer><p id="how" hidden>You’re looking from the fairway, with the front of the green at the bottom. Distances are in metres: on from the front edge, then in from the nearest side.</p>
+  <p id="moved" hidden>A pin can move during the day if a spot gets damaged, so go by the flag you can see.</p>
+  <p>Wind: Open-Meteo. Photo: MetroMap.</p></footer>
+</main>
+
+<script src="art.js?v=294089a9"></script>
+<script>
+const PINF='https://andranf.github.io/ranfurlie-greens/pins/',DAY='https://andranf.github.io/ranfurlie-greens/members/day.json',GATE=true;
+const HOLES=[[[1412.0,972.7],[1276.5,1032.6],[1151.1,1064.5]],[[1136.1,1017.2],[897.6,978.0],[678.4,956.8]],[[649.9,978.8],null,[507.9,924.0]],[[483.6,882.8],[548.6,708.0],[577.2,569.6]],[[622.0,575.5],[618.0,762.6],[616.3,918.2]],[[663.2,893.0],[707.1,683.0],[755.1,519.2]],[[743.8,428.3],null,[844.2,469.5]],[[861.3,441.1],[1055.2,510.1],[1275.4,530.1]],[[1278.4,649.6],null,[1316.1,792.1]],[[1338.8,943.0],[1071.7,934.3],[847.9,899.7]],[[839.2,866.1],null,[705.2,905.5]],[[752.8,823.5],[789.7,656.1],[811.0,514.7]],[[877.7,509.0],[1060.4,572.6],[1219.1,630.5]],[[1172.8,692.1],[1009.4,626.8],[859.8,551.1]],[[853.2,618.3],null,[951.8,702.1]],[[1039.1,694.9],[1140.3,732.7],[1256.6,783.2]],[[1215.3,820.5],[1013.1,767.6],[850.1,738.8]],[[857.4,802.6],[1070.5,856.7],[1290.5,894.2]]];
+const CHANGE=[0,2,4,6],Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),TZ='Australia/Melbourne',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FC={F:'#e5372b',M:'#ffffff',B:'#1f6fe0'};
+const parts=(d=new Date())=>Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(d).map(p=>[p.type,p.value]));
+const P0=parts(),TODAY=`${P0.year}-${P0.month}-${P0.day}`,HOUR=+P0.hour;
+const wd=(s,o={weekday:'long'})=>new Date(s+'T12:00:00Z').toLocaleDateString('en-AU',{...o,timeZone:'UTC'}),dow=s=>new Date(s+'T12:00:00Z').getUTCDay(),addDay=(s,n)=>new Date(Date.parse(s+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* the last good copy stays on the phone, for the parts of the course with no signal */
+const get=async(u,k,fresh)=>{try{const r=await fetch(u+(fresh?'?v='+Date.now():''),fresh?{cache:'no-store'}:{});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem('rgc-p-'+k,JSON.stringify(j))}catch(e){}return j}catch(e){try{return JSON.parse(localStorage.getItem('rgc-p-'+k))}catch(e){return null}}};
+let G={},PN={},cur=1,wind=null,K=1,TX=0,TY=0;const sideW=p=>p.side==='L'?'left':'right';
+
+/* ---- the course at the top ---- */
+$('flags').innerHTML=HOLES.map((_,i)=>`<button class="fg" data-h="${i+1}" aria-pressed="false"></button>`).join('');
+const LEFT=[2,6];   /* flags drawn to the left of the pole, where the next green is close on the right */
+function flagSvg(h,p){const c=p?FC[p.zone]:'#c9c9ce',ink=p&&p.zone==='M'||!p?'#14201a':'#fff',l=LEFT.includes(h);return `<svg viewBox="0 0 44 44"><path d="M14 34V8" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><path d="${l?'M14 7H-3.500a2.500 2.500 0 0 0-2.500 2.500v8a2.500 2.500 0 0 0 2.500 2.500H14z':'M14 7h17.500a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H14z'}" fill="${c}"/><circle cx="14" cy="34" r="2.600" fill="#14201a" stroke="#fff" stroke-width="1.300"/><text x="${l?4:24}" y="13.800" fill="${ink}">${h}</text></svg>`}
+function fit(){const W=innerWidth,H=innerHeight,desk=W>=900,cb=$('card').offsetTop+$('card').offsetHeight,vw=desk?W-480:W,top=desk?0:cb+8,bot=desk?H:cb+Math.min(300,vw*.74);
+ if(!desk)document.documentElement.style.setProperty('--drop',bot+'px');else document.documentElement.style.removeProperty('--drop');
+ K=Math.min(vw/980,(bot-top)/(desk?800:690));TX=vw/2-950*K;TY=(top+bot)/2-742*K;$('air').style.transform=`translate(${TX}px,${TY}px) scale(${K})`;
+ document.querySelectorAll('.fg').forEach((b,i)=>{const g=HOLES[i][2];b.style.left=g[0]*K+TX+'px';b.style.top=g[1]*K+TY+'px'});way()}
+function way(){const[t,f,g]=HOLES[cur-1],c=f?[2*f[0]-(t[0]+g[0])/2,2*f[1]-(t[1]+g[1])/2]:null,d=`M${t}`+(c?`Q${c.map(v=>v.toFixed(1))} ${g}`:`L${g}`);
+ for(const[i,w]of[['wayb',5],['way',2.8]]){$(i).setAttribute('d',d);$(i).style.strokeWidth=w/K}document.querySelectorAll('.fg').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===cur))}
+
+/* ---- wind on the hole, from the line of play into the green ---- */
+function windOn(h){const r=((wind.d+180-G[h].bearing)%360+540)%360-180,a=Math.abs(r),s=r>0?'left':'right',k=Math.round(wind.k);   /* r: which way the air is going, 0 = with you, 90 = towards your right */
+ return{r,t:k<7?'Hardly any wind':(a<=22?'Downwind':a<68?`Downwind from the ${s}`:a<=112?`Across from the ${s}`:a<158?`Into the wind from the ${s}`:'Into the wind')+`, ${k} km/h`}}
+function windUp(){for(let h=1;h<=18;h++){const e=$('w'+h);if(!e)continue;if(!wind){e.hidden=true;continue}const w=windOn(h);e.hidden=false;e.innerHTML=`${wind.k<7?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(w.r)}deg)" aria-hidden="true"><path d="M12 2.500l6.500 17L12 16l-6.500 3.500z"/></svg>`}<span>${w.t}</span>`}}
+/* the flag on the big picture flies the way the wind is blowing across the hole */
+function cloth(h,t){const k=wind?wind.k:12,r=wind?windOn(h).r*Math.PI/180:1.2,s=Math.sin(r)>=0?1:-1,len=26*(.62+.38*Math.abs(Math.sin(r))),dr=Math.max(.05,1.15-k/22),A=2.2+Math.min(2.6,k/12),v=2+k/7,N=9,top=[],bot=[];
+ for(let i=0;i<=N;i++){const u=i/N,wv=A*u*Math.sin(u*5.2-t*v),x=s*len*u*Math.cos(dr*u*.9),y=-46+len*u*Math.sin(dr*u*.9)+wv;top.push([x,y]);bot.unshift([x-s*.6*u,y+16-u*1.5])}
+ return'M'+top.concat(bot).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
+let raf=0;function fly(t){raf=0;const e=$('c'+cur);if(e)e.setAttribute('d',cloth(cur,t/1000));if(!still&&!document.hidden&&seen)raf=requestAnimationFrame(fly)}
+let seen=true;const wake=()=>{if(!raf)raf=requestAnimationFrame(fly)};document.addEventListener('visibilitychange',wake);
+
+/* ---- one green at a time ---- */
+function slide(h){const g=G[h],p=PN[h],f=GreenArt.frame(g),n=v=>v.toFixed(2),vb=`${n(f.x)} ${n(f.y)} ${n(f.w)} ${n(f.h)}`,k=f.h/320;let o='';
+ if(p){const e=GreenArt.edges(g.poly,p.x,p.y);o=`<path class="dl" d="M${p.x} 0V${n(-p.y+1.2)}M${n(p.side==='L'?e.l:e.r)} ${-p.y}H${n(p.x+(p.side==='L'?-1.2:1.2))}"/><path d="M${n(p.x-1.3)} 0h2.6" stroke="#fff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g id="s${h}"></g>
+  <g transform="translate(${p.x} ${-p.y}) scale(${n(k)})"><path d="M2 2L34 12" stroke="#0b210b" stroke-width="4" stroke-linecap="round" opacity=".22"/><circle r="6.500" fill="#101a0e" stroke="#fff" stroke-width="2.200"/><path d="M0 0V-47" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path id="c${h}" d="${cloth(h,0)}" fill="${FC[p.zone]}" stroke="#14210f" stroke-opacity=".3" stroke-width="1" stroke-linejoin="round"/></g>`}
+ return`<article class="hole" data-h="${h}" aria-label="Hole ${h}"><div class="art"><svg viewBox="${vb}" role="img" aria-label="${p?`The green on hole ${h}. The flag is ${p.on} metres on and ${p.from} from the ${sideW(p)}`:`The green on hole ${h}`}"><use href="#ga${h}" x="${n(f.x)}" y="${n(f.y)}" width="${n(f.w)}" height="${n(f.h)}"/><g id="u${h}"></g>${o}</svg><h2 class="no">${h}</h2>${p?`<span class="zn"><i class="dot ${p.zone}"></i>${GreenArt.ZONE[p.zone]}</span>`:''}</div>
+  <div class="cap">${p?`<div class="fig"><p><b>${p.on}</b>on</p><p><b>${p.from}</b>from the ${sideW(p)}</p></div>`:'<p>No pin posted for this green yet.</p>'}<p class="wd" id="w${h}" hidden></p><div id="x${h}"></div></div></article>`}
+const reel=$('reel'),at=h=>reel.children[h-1];
+function pick(h,how){if(h<1)h=18;if(h>18)h=1;const moved=h!==cur;cur=h;way();[...$('nums').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===h));
+ if(how!=='swipe'){const e=at(h);reel.scrollTo({left:e.offsetLeft-(reel.clientWidth-e.offsetWidth)/2,behavior:how==='jump'||still||Math.abs(reel.scrollLeft-e.offsetLeft)>reel.clientWidth*2.5?'instant':'smooth'})}
+ if(moved){try{history.replaceState(null,'','#'+h)}catch(e){}dispatchEvent(new CustomEvent('hole',{detail:h}))}wake()}
+let st;reel.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const c=reel.scrollLeft+reel.clientWidth/2,h=[...reel.children].reduce((b,e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);return d<b[0]?[d,i+1]:b},[1e9,1])[1];if(h!==cur)pick(h,'swipe')},70)},{passive:true});
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(cur+(e.key==='ArrowRight'?1:-1))}});
+const show=h=>{pick(h,'jump');const y=reel.getBoundingClientRect().top;if(innerWidth<900?y<0||y>innerHeight*.45:y<0)scrollTo({top:scrollY+y-14,behavior:still?'auto':'smooth'})};
+$('prev').onclick=()=>pick(cur-1);$('next').onclick=()=>pick(cur+1);$('flags').onclick=e=>{const b=e.target.closest('.fg');if(b&&reel.children.length)show(+b.dataset.h)};
+$('all').onclick=e=>{const b=e.target.closest('[data-h]');if(b)show(+b.dataset.h)};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(reel);
+
+/* ---- words ---- */
+function words(date){const N={F:0,M:0,B:0};for(const h in PN)N[PN[h].zone]++;const yes=date===TODAY,ago=date===addDay(TODAY,-1);
+ let due=TODAY;while(!CHANGE.includes(dow(due)))due=addDay(due,-1);const late=date<due&&!(due===TODAY&&HOUR<7);
+ $('stat').textContent=wd(TODAY,{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+ $('say').textContent=(yes?'New pins this morning: ':late?`${wd(date)}’s pins: `:`Same pins as ${ago?'yesterday':wd(date)}: `)+list([[N.F,'front'],[N.M,'middle'],[N.B,'back']].filter(x=>x[0]).map(x=>`${x[0]} ${x[1]}`))+'.';
+ if(late){$('late').hidden=false;$('late').innerHTML='<b>Today’s new pins haven’t come through yet</b>';$('late').append(`The ones below are from ${wd(date,{weekday:'long',day:'numeric',month:'long'}).replace(',','')}. Go by the flag you can see.`)}}
+function hello(d,m){const c=m?.comps?.[TODAY],w=d&&d.date===TODAY&&Array.isArray(d.clubs)?d.clubs.slice(0,8).map(String):[],a=[];if(w.length)a.push(`<b>Welcome to our guests from ${esc(list(w))}</b>`);if(c&&c.n)a.push(c.c?`${esc(c.n)}. The course is closed today.`:`Today’s comp: ${esc(c.n)}.`);
+ if(a.length){$('hello').hidden=false;$('hello').innerHTML=a.join('');if(!w.length)$('hello').className='al info'}}
+
+/* ---- go ---- */
+const wx=async()=>{const j=await get('https://api.open-meteo.com/v1/forecast?latitude=-38.13&longitude=145.28&current=wind_speed_10m,wind_direction_10m&timezone=Australia%2FMelbourne','wx');const c=j?.current;if(!c||c.wind_speed_10m==null)return;const age=(Date.now()-Date.parse(c.time+'+11:00'))/36e5;if(Math.abs(age)>4)return;wind={k:c.wind_speed_10m,d:c.wind_direction_10m,live:1};windUp();wake()};
+(async()=>{$('stat').textContent=wd(TODAY,{weekday:'long',day:'numeric',month:'long'}).replace(',','');fit();
+ const[g,t,d,m]=await Promise.all([get(PINF+'greens.json','greens'),get(PINF+'today.json','today',1),get(PINF+'day.json','day',1),get(DAY,'mem',1)]);
+ if(GATE&&!(m&&m.pins)&&!Q.has('preview')){$('say').textContent='Pins are coming to this page soon.';document.querySelectorAll('.fg').forEach((b,i)=>b.innerHTML=flagSvg(i+1));return}
+ if(!g?.greens||!t?.pins||!Object.keys(t.pins).length){$('say').textContent=g?.greens?'Today’s pins haven’t been posted yet. Check back shortly.':'The pins couldn’t be loaded. Check your signal and open the page again.';document.querySelectorAll('.fg').forEach((b,i)=>b.innerHTML=flagSvg(i+1));return}
+ G=g.greens;PN=t.pins;window.PINS={G,PN,frame:g.frame,cur:()=>cur};GreenArt.define(G);words(t.date);hello(d,m);
+ if(GATE&&!(m&&m.pins)){$('late').hidden=false;$('late').innerHTML='<b>Preview</b>Members can’t see this page yet.'}
+ document.querySelectorAll('.fg').forEach((b,i)=>{const p=PN[i+1];b.innerHTML=flagSvg(i+1,p);b.setAttribute('aria-label',`Hole ${i+1}`+(p?`, ${GreenArt.ZONE[p.zone].toLowerCase()} pin`:''))});
+ for(const i of['key','reel','nav','all','how','moved'])$(i).hidden=false;
+ reel.innerHTML=HOLES.map((_,i)=>slide(i+1)).join('');$('nums').innerHTML=HOLES.map((_,i)=>`<button aria-pressed="false" aria-label="Hole ${i+1}" data-h="${i+1}">${i+1}</button>`).join('');$('nums').onclick=e=>{const b=e.target.closest('[data-h]');if(b)pick(+b.dataset.h)};
+ for(const n of[0,9])$('n'+n).innerHTML=HOLES.slice(n,n+9).map((_,i)=>{const h=n+i+1,p=PN[h];return`<li><button data-h="${h}" aria-label="Hole ${h}${p?`, ${p.on} on, ${p.from} from the ${sideW(p)}`:''}"><span class="pic">${GreenArt.mini(h,G[h],p)}<b>${h}</b></span><span class="t">${p?`<b>${p.on}<i>on</i></b>${p.from} from ${sideW(p)}`:'Not posted'}</span></button></li>`}).join('');
+ fit();const want=+(location.hash.slice(1)||Q.get('h')||1);cur=0;pick(want>=1&&want<=18?want:1,'jump');if(want>1&&want<=18)show(want);
+ dispatchEvent(new Event('ready'));wx();setInterval(wx,9e5)})();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw&&innerWidth<900)return;lw=innerWidth;fit();if(reel.children.length)pick(cur||1,'jump')});
+addEventListener('hashchange',()=>{const h=+location.hash.slice(1);if(h>=1&&h<=18&&h!==cur&&reel.children.length)show(h)});
+/* a page left open overnight must never show yesterday as today, and a pin moved during the day shows when the phone comes back to the page */
+let looked=Date.now(),stamp='';addEventListener('ready',()=>stamp=JSON.stringify(PN));
+document.addEventListener('visibilitychange',async()=>{if(document.hidden)return;const p=parts();if(`${p.year}-${p.month}-${p.day}`!==TODAY)return location.reload();
+ if(stamp&&Date.now()-looked>3e5){looked=Date.now();const t=await get(PINF+'today.json','today',1);if(t?.pins&&JSON.stringify(t.pins)!==stamp)location.reload()}});
+</script>
+</body>
+</html>
